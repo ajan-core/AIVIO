@@ -44,7 +44,8 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          # compileSdk 37 is a preview platform in this SDK image; request the preview channel explicitly.
+          sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0"
 
       - name: Apply AIVON identity
         shell: bash
