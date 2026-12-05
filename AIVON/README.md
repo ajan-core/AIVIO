@@ -23,3 +23,8 @@ The workflow produces an Android **debug-signed** APK so it can be installed for
 ## License and attribution
 
 The upstream source is MIT-licensed. See the upstream [LICENSE](https://github.com/joungminsung/OpenPhoneUse/blob/main/LICENSE) and [repository](https://github.com/joungminsung/OpenPhoneUse). This branch's workflow and AIVON build configuration are provided as project-specific changes.
+
+
+## Build pipeline
+
+The repository's `.github/workflows/aivon-android-build.yml` prepares the Android SDK, applies AIVON branding, runs tests and lint, verifies the debug APK signature, and uploads the installable test APK as a GitHub Actions artifact for 14 days. A successful build is required before calling any APK ready.
