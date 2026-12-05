@@ -36,6 +36,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520
+        with:
+          packages: ''
+
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null
@@ -104,8 +109,7 @@ jobs:
           (icon_dir / "ic_launcher_round.xml").write_text(adaptive)
           values = res / "values"
           values.mkdir(parents=True, exist_ok=True)
-          colors = values / "aivon_icon_colors.xml"
-          colors.write_text('''<?xml version="1.0" encoding="utf-8"?>
+          (values / "aivon_icon_colors.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
           <resources>
               <color name="aivon_icon_background">#10111B</color>
           </resources>
@@ -125,7 +129,6 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
           test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
-          sha256sum "$APK" > app-debug.apk.sha256
           cp "$APK" AIVON-Android-debug-signed.apk
           sha256sum AIVON-Android-debug-signed.apk > AIVON-Android-debug-signed.apk.sha256
 
